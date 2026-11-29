@@ -15,13 +15,21 @@ const navLinks = [
   { href: localePath("/gallery", locale), label: i18n.nav.gallery },
   { href: localePath("/resources", locale), label: i18n.nav.resources },
   { href: localePath("/sponsor", locale), label: i18n.nav.sponsor },
+  {
+    href: localePath(
+      locale === "fr" ? "/get-involved/#benevole" : "/get-involved/#volunteer",
+      locale,
+    ),
+    label: i18n.nav.volunteer,
+  },
   { href: localePath("/contact", locale), label: i18n.nav.contact },
 ];
 
 function isActive(href: string): boolean {
   const path = currentPath.replace(/\/$/, "") || "/";
-  if (href === "/") return path === "/";
-  return path === href || path.startsWith(href + "/");
+  const linkPath = href.split("#", 1)[0].replace(/\/$/, "") || "/";
+  if (linkPath === "/") return path === "/";
+  return path === linkPath || path.startsWith(linkPath + "/");
 }
 ---
 

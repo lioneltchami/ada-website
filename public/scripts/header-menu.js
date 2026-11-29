@@ -117,6 +117,32 @@ btn?.addEventListener("click", () => {
   menuIsOpen() ? closeMenu(true) : openMenu();
 });
 
+// Keep native fragment navigation, but dismiss the overlay when following a
+// same-page link. Otherwise it can cover the section the visitor just chose.
+menu?.addEventListener("click", (event) => {
+  if (
+    !menuIsOpen() ||
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey
+  ) return;
+  const link = event.target.closest?.("a[href]");
+  if (!link) return;
+  const target = new URL(link.href, window.location.href);
+  if (
+    target.origin === window.location.origin &&
+    target.pathname.replace(/\/+$/, "") ===
+      window.location.pathname.replace(/\/+$/, "") &&
+    target.search === window.location.search &&
+    target.hash
+  ) {
+    closeMenu();
+  }
+});
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuIsOpen()) {
     event.preventDefault();
