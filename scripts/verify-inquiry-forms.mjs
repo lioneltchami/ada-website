@@ -43,8 +43,7 @@ try {
           for (const control of await fieldset.locator("input, textarea, select, button").all()) {
             assert(await control.isDisabled());
           }
-          await directEmail.focus();
-          await page.keyboard.press("Enter");
+          await submit.evaluate((button) => button.click());
           assert.equal(calls.length, 0);
           assert.equal(page.url(), target);
         } else {
