@@ -75,6 +75,12 @@ try {
         await link.click();
         assert.equal(await panel.isVisible(), false, "same-page fragment must close menu");
       }
+      if (prefix === "/fr") {
+        await target.getByRole("link", { name: "Nous contacter pour faire du bénévolat" }).click();
+        await page.waitForURL((url) => url.pathname === "/fr/contact/" && url.hash === "#contact-form-heading");
+        assert.equal(await page.getByRole("heading", { name: "Envoyez-nous un message" }).isVisible(), true);
+        assert.equal(await page.locator("#contact-form").isVisible(), true);
+      }
       console.log(`${prefix || "EN"} ${width}px: volunteer section reached; masthead preserved`);
     }
   }
