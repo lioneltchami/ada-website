@@ -2,6 +2,7 @@
 import PageLayout from "../../layouts/PageLayout.astro";
 import Section from "../../components/layout/Section.astro";
 import CurrentWork from "../../components/home/CurrentWork.astro";
+import ImpactBand from "../../components/home/ImpactBand.astro";
 import OutreachPhoto from "../../components/media/OutreachPhoto.astro";
 import HomeHero from "../../components/home/HomeHero.astro";
 import HomepageOutreachPhotos from "../../components/home/HomepageOutreachPhotos.astro";
@@ -207,6 +208,8 @@ const actionPaths = [
       <a href="/fr/projects/archive/" class="font-semibold text-primary-800 underline underline-offset-4">archives des actions</a>.
     </p>
   </Section>
+
+  <ImpactBand locale="fr" />
 
   <CurrentWork locale="fr" projects={[]} announcements={announcements} />
   <WorkVideo locale="fr" />
