@@ -5,13 +5,13 @@ import { chromium } from "playwright";
 const base = new URL(process.argv[2] || "http://127.0.0.1:4322");
 assert(["127.0.0.1", "localhost"].includes(base.hostname), "Use a local preview only");
 const browser = await chromium.launch();
-const countries = [
+const inquiryPages = [
   { path: "/contact/", formId: "contact-form", fallback: /email us directly/i, success: /message sent/i },
   { path: "/fr/contact/", formId: "contact-form", fallback: /écrivez-nous directement/i, success: /message envoyé/i },
   { path: "/get-involved/", formId: "volunteer-form", fallback: /email us directly/i, success: /application submitted/i },
 ];
 try {
-  for (const { path, formId, fallback, success } of countries) {
+  for (const { path, formId, fallback, success } of inquiryPages) {
     for (const javaScriptEnabled of [false, true]) {
       const context = await browser.newContext({ javaScriptEnabled, serviceWorkers: "block" });
       const calls = [];
@@ -39,11 +39,11 @@ try {
         assert.equal((await form.getAttribute("method"))?.toLowerCase(), "post");
         assert.equal(await form.getAttribute("action"), "/api/contact");
         if (!javaScriptEnabled) {
-          assert(await fieldset.isDisabled());
+          assert.notEqual(await fieldset.getAttribute("disabled"), null);
           for (const control of await fieldset.locator("input, textarea, select, button").all()) {
             assert(await control.isDisabled());
           }
-          await submit.focus();
+          await directEmail.focus();
           await page.keyboard.press("Enter");
           assert.equal(calls.length, 0);
           assert.equal(page.url(), target);
