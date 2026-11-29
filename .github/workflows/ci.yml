@@ -26,6 +26,14 @@ jobs:
       - name: Check bilingual homepage photo controls
         run: node scripts/verify-home-outreach-photos.mjs
 
+      - name: Verify contact and volunteer form privacy
+        run: |
+          python3 -m http.server 4322 --bind 127.0.0.1 --directory dist/client &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --silent --fail --retry 5 --retry-connrefused http://127.0.0.1:4322/contact/ >/dev/null
+          node scripts/verify-inquiry-forms.mjs http://127.0.0.1:4322
+
       - name: Verify pages generated
         run: |
           count=$(find dist/client -name '*.html' | wc -l)

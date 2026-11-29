@@ -127,19 +127,57 @@ try {
           </p>
         </div>
 
-        <form class="space-y-5" id="contact-form">
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <p>
+          Si le formulaire ne se charge pas, écrivez-nous directement à
+          <a class="font-medium text-primary-700 underline underline-offset-2" href="mailto:info@apotidev.org">info@apotidev.org</a>.
+        </p>
+        <form class="mt-4" id="contact-form" method="post" action="/api/contact">
+          <fieldset data-form-fields class="min-w-0 space-y-5 disabled:opacity-60" disabled>
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  for="name"
+                  class="mb-1.5 block text-sm font-medium text-gray-800"
+                  >Nom <span aria-hidden="true">*</span></label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                  aria-required="true"
+                  class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                />
+              </div>
+              <div>
+                <label
+                  for="email"
+                  class="mb-1.5 block text-sm font-medium text-gray-800"
+                  >Adresse e-mail <span aria-hidden="true">*</span></label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                  class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                />
+              </div>
+            </div>
             <div>
               <label
-                for="name"
+                for="subject"
                 class="mb-1.5 block text-sm font-medium text-gray-800"
-                >Nom <span aria-hidden="true">*</span></label
+                >Objet <span aria-hidden="true">*</span></label
               >
               <input
                 type="text"
-                id="name"
-                name="name"
-                autocomplete="name"
+                id="subject"
+                name="subject"
+                autocomplete="off"
                 required
                 aria-required="true"
                 class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -147,66 +185,34 @@ try {
             </div>
             <div>
               <label
-                for="email"
+                for="message"
                 class="mb-1.5 block text-sm font-medium text-gray-800"
-                >Adresse e-mail <span aria-hidden="true">*</span></label
+                >Message <span aria-hidden="true">*</span></label
               >
-              <input
-                type="email"
-                id="email"
-                name="email"
-                autocomplete="email"
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
                 required
                 aria-required="true"
-                class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500"
-              />
+                minlength="10"
+                aria-describedby="message-help"
+                class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2.5 text-base leading-relaxed text-gray-900 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500"
+              ></textarea>
+              <p
+                id="message-help"
+                class="mt-1.5 text-sm leading-relaxed text-gray-600"
+              >
+                Votre message doit contenir au moins 10 caractères.
+              </p>
             </div>
-          </div>
-          <div>
-            <label
-              for="subject"
-              class="mb-1.5 block text-sm font-medium text-gray-800"
-              >Objet <span aria-hidden="true">*</span></label
+            <button
+              type="submit"
+              class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary-700 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:w-auto"
             >
-            <input
-              type="text"
-              id="subject"
-              name="subject"
-              autocomplete="off"
-              required
-              aria-required="true"
-              class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2.5 text-base text-gray-900 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500"
-            />
-          </div>
-          <div>
-            <label
-              for="message"
-              class="mb-1.5 block text-sm font-medium text-gray-800"
-              >Message <span aria-hidden="true">*</span></label
-            >
-            <textarea
-              id="message"
-              name="message"
-              rows="5"
-              required
-              aria-required="true"
-              minlength="10"
-              aria-describedby="message-help"
-              class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2.5 text-base leading-relaxed text-gray-900 shadow-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500"
-            ></textarea>
-            <p
-              id="message-help"
-              class="mt-1.5 text-sm leading-relaxed text-gray-600"
-            >
-              Votre message doit contenir au moins 10 caractères.
-            </p>
-          </div>
-          <button
-            type="submit"
-            class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary-700 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:w-auto"
-          >
-            Envoyer le message
-          </button>
+              Envoyer le message
+            </button>
+          </fieldset>
         </form>
         <p class="mt-4 text-sm leading-relaxed text-gray-700">
           Votre message sera utilisé pour répondre à votre demande. Consultez
@@ -234,44 +240,49 @@ try {
     if (subjectInput) subjectInput.value = subjectParam;
   }
 
-  const form = document.getElementById("contact-form");
-  form?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const contactForm = form as HTMLFormElement;
-    const button = form.querySelector(
-      'button[type="submit"]',
-    ) as HTMLButtonElement;
-    form.querySelector("[data-form-msg]")?.remove();
-    button.disabled = true;
-    button.textContent = "Envoi en cours…";
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const fields = form?.querySelector<HTMLFieldSetElement>("[data-form-fields]");
+  // Leave personal-data fields disabled until the JSON submit handler is installed.
+  if (form && fields) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const contactForm = form as HTMLFormElement;
+      const button = form.querySelector(
+        'button[type="submit"]',
+      ) as HTMLButtonElement;
+      form.querySelector("[data-form-msg]")?.remove();
+      button.disabled = true;
+      button.textContent = "Envoi en cours…";
 
-    const message = document.createElement("p");
-    message.setAttribute("data-form-msg", "true");
-    message.setAttribute("aria-live", "polite");
-    message.setAttribute("role", "status");
+      const message = document.createElement("p");
+      message.setAttribute("data-form-msg", "true");
+      message.setAttribute("aria-live", "polite");
+      message.setAttribute("role", "status");
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
-      });
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
+        });
 
-      if (!response.ok) throw new Error("CONTACT_SEND_FAILED");
+        if (!response.ok) throw new Error("CONTACT_SEND_FAILED");
 
-      message.className = "mt-4 text-sm font-medium text-green-800";
-      message.textContent = "Message envoyé. Merci de nous avoir écrit.";
-      contactForm.reset();
-      button.textContent = "Message envoyé";
-    } catch {
-      message.className = "mt-4 text-sm text-red-700";
-      message.setAttribute("role", "alert");
-      message.textContent =
-        "Échec de l’envoi. Veuillez réessayer ou nous écrire directement par e-mail.";
-      button.disabled = false;
-      button.textContent = "Envoyer le message";
-    }
+        message.className = "mt-4 text-sm font-medium text-green-800";
+        message.textContent = "Message envoyé. Merci de nous avoir écrit.";
+        contactForm.reset();
+        button.textContent = "Message envoyé";
+      } catch {
+        message.className = "mt-4 text-sm text-red-700";
+        message.setAttribute("role", "alert");
+        message.textContent =
+          "Échec de l’envoi. Veuillez réessayer ou nous écrire directement par e-mail.";
+        button.disabled = false;
+        button.textContent = "Envoyer le message";
+      }
 
-    form.appendChild(message);
-  });
+      form.appendChild(message);
+    });
+    fields.disabled = false;
+  }
 </script>
