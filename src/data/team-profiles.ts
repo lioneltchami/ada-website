@@ -1,5 +1,7 @@
+import type { TeamBios } from "./team-biography-releases";
+
 type Locale = "en" | "fr";
-type PersonId = "lionel-tchami-nfada" | "naomi" | "corrine-mbekenyui" | "vera-buh" | "christy-nkongho" | "caleb-ketu" | "brenda-itoe" | "baam-yasmiratu" | "ashley-b";
+export type PersonId = "lionel-tchami-nfada" | "naomi" | "corrine-mbekenyui" | "vera-buh" | "christy-nkongho" | "caleb-ketu" | "brenda-itoe" | "baam-yasmiratu" | "ashley-b";
 type Portrait = { src: string };
 
 // Add real portraits here only once the person approves public use.
@@ -87,9 +89,9 @@ const people = [
   },
 ] satisfies Array<{ id: PersonId; name: string } & Record<Locale, { role: string; summary: string; bio?: string }>>;
 
-export function getTeamRoster(locale: Locale) {
+export function getTeamRoster(locale: Locale, bios: TeamBios = {}) {
   const profiles = people.map(({ id, name, [locale]: copy }) => ({
-    id, name, portrait: portraits[id], ...copy,
+    id, name, portrait: portraits[id], ...copy, ...(bios[id] ? { bio: bios[id][locale] } : {}),
   }));
   const governanceIds: readonly PersonId[] = [
     "lionel-tchami-nfada", "naomi", "vera-buh", "christy-nkongho", "caleb-ketu",

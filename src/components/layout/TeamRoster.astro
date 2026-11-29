@@ -1,12 +1,14 @@
 ---
 import { getTeamRoster } from "../../data/team-profiles";
 
+import { getTeamMembers } from "../../lib/sanity";
+
 interface Props {
   locale: "en" | "fr";
 }
 
 const { locale } = Astro.props;
-const { groups, readBio, board } = getTeamRoster(locale);
+const { groups, readBio, board } = getTeamRoster(locale, await getTeamMembers());
 ---
 <div class="team-roster space-y-8">
   {groups.map((group, i) => (
