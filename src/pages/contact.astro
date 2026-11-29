@@ -85,86 +85,92 @@ const heroBadge = "Get in Touch";
 
       <!-- Contact Form -->
       <div class="lg:col-span-2">
-        <form class="space-y-4" id="contact-form">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <p>
+          If the form doesn’t load, email us directly at
+          <a class="font-medium text-primary-700 underline underline-offset-2" href="mailto:info@apotidev.org">info@apotidev.org</a>.
+        </p>
+        <form class="mt-4" id="contact-form" method="post" action="/api/contact">
+          <fieldset data-form-fields class="min-w-0 space-y-4 disabled:opacity-60" disabled>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="name"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Name <span aria-hidden="true">*</span></label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                  aria-describedby="required-fields-hint"
+                  class="w-full px-3 py-2.5 border border-gray-500 rounded-lg text-gray-900 focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
+                />
+              </div>
+              <div>
+                <label
+                  for="email"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Email <span aria-hidden="true">*</span></label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                  aria-describedby="required-fields-hint"
+                  class="w-full px-3 py-2.5 border border-gray-500 rounded-lg text-gray-900 focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
+                />
+              </div>
+            </div>
             <div>
               <label
-                for="name"
+                for="subject"
                 class="block text-sm font-medium text-gray-700 mb-1"
-                >Name <span aria-hidden="true">*</span></label
+                >Subject <span aria-hidden="true">*</span></label
               >
               <input
                 type="text"
-                id="name"
-                name="name"
-                autocomplete="name"
+                id="subject"
+                name="subject"
                 required
                 minlength="2"
-                maxlength="100"
+                maxlength="150"
                 aria-describedby="required-fields-hint"
                 class="w-full px-3 py-2.5 border border-gray-500 rounded-lg text-gray-900 focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
               />
             </div>
             <div>
               <label
-                for="email"
+                for="message"
                 class="block text-sm font-medium text-gray-700 mb-1"
-                >Email <span aria-hidden="true">*</span></label
+                >Message <span aria-hidden="true">*</span></label
               >
-              <input
-                type="email"
-                id="email"
-                name="email"
-                autocomplete="email"
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
                 required
-                aria-describedby="required-fields-hint"
+                minlength="10"
+                maxlength="5000"
+                aria-describedby="message-hint"
                 class="w-full px-3 py-2.5 border border-gray-500 rounded-lg text-gray-900 focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
-              />
+              ></textarea>
+              <p id="message-hint" class="mt-1.5 text-sm text-gray-700">
+                Please enter at least 10 characters.
+              </p>
             </div>
-          </div>
-          <div>
-            <label
-              for="subject"
-              class="block text-sm font-medium text-gray-700 mb-1"
-              >Subject <span aria-hidden="true">*</span></label
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-6 py-3 text-base font-semibold text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors"
             >
-            <input
-              type="text"
-              id="subject"
-              name="subject"
-              required
-              minlength="2"
-              maxlength="150"
-              aria-describedby="required-fields-hint"
-              class="w-full px-3 py-2.5 border border-gray-500 rounded-lg text-gray-900 focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
-            />
-          </div>
-          <div>
-            <label
-              for="message"
-              class="block text-sm font-medium text-gray-700 mb-1"
-              >Message <span aria-hidden="true">*</span></label
-            >
-            <textarea
-              id="message"
-              name="message"
-              rows="5"
-              required
-              minlength="10"
-              maxlength="5000"
-              aria-describedby="message-hint"
-              class="w-full px-3 py-2.5 border border-gray-500 rounded-lg text-gray-900 focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
-            ></textarea>
-            <p id="message-hint" class="mt-1.5 text-sm text-gray-700">
-              Please enter at least 10 characters.
-            </p>
-          </div>
-          <button
-            type="submit"
-            class="w-full sm:w-auto px-6 py-3 text-base font-semibold text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors"
-          >
-            Send Message
-          </button>
+              Send Message
+            </button>
+          </fieldset>
         </form>
         <p id="required-fields-hint" class="mt-3 text-sm text-gray-700">
           * Required fields. We use your details to respond to this message. See
@@ -188,47 +194,52 @@ const heroBadge = "Get in Touch";
     if (subjectInput) subjectInput.value = subjectParam;
   }
 
-  const form = document.getElementById("contact-form");
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector(
-      'button[type="submit"]',
-    ) as HTMLButtonElement;
-    // Remove any previous message
-    const prev = form.querySelector("[data-form-msg]");
-    if (prev) prev.remove();
-    btn.disabled = true;
-    btn.textContent = "Sending...";
-    const data = Object.fromEntries(new FormData(form as HTMLFormElement));
-    const msg = document.createElement("p");
-    msg.setAttribute("role", "alert");
-    msg.setAttribute("aria-live", "polite");
-    msg.setAttribute("data-form-msg", "true");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (res.ok) {
-        msg.className = "mt-4 text-sm text-green-700 font-medium";
-        msg.textContent = "Message sent. Thank you for contacting ADA.";
-        (form as HTMLFormElement).reset();
-        btn.textContent = "Message Sent";
-      } else {
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const fields = form?.querySelector<HTMLFieldSetElement>("[data-form-fields]");
+  // Leave personal-data fields disabled until the JSON submit handler is installed.
+  if (form && fields) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector(
+        'button[type="submit"]',
+      ) as HTMLButtonElement;
+      // Remove any previous message
+      const prev = form.querySelector("[data-form-msg]");
+      if (prev) prev.remove();
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      const data = Object.fromEntries(new FormData(form as HTMLFormElement));
+      const msg = document.createElement("p");
+      msg.setAttribute("role", "alert");
+      msg.setAttribute("aria-live", "polite");
+      msg.setAttribute("data-form-msg", "true");
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (res.ok) {
+          msg.className = "mt-4 text-sm text-green-700 font-medium";
+          msg.textContent = "Message sent. Thank you for contacting ADA.";
+          (form as HTMLFormElement).reset();
+          btn.textContent = "Message Sent";
+        } else {
+          msg.className = "mt-4 text-sm text-red-600";
+          msg.textContent =
+            "Failed to send. Please try again or email info@apotidev.org directly.";
+          btn.disabled = false;
+          btn.textContent = "Send Message";
+        }
+      } catch {
         msg.className = "mt-4 text-sm text-red-600";
         msg.textContent =
-          "Failed to send. Please try again or email info@apotidev.org directly.";
+          "Network error. Please check your connection and try again.";
         btn.disabled = false;
         btn.textContent = "Send Message";
       }
-    } catch {
-      msg.className = "mt-4 text-sm text-red-600";
-      msg.textContent =
-        "Network error. Please check your connection and try again.";
-      btn.disabled = false;
-      btn.textContent = "Send Message";
-    }
-    form.appendChild(msg);
-  });
+      form.appendChild(msg);
+    });
+    fields.disabled = false;
+  }
 </script>
