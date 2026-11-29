@@ -141,7 +141,7 @@ It uses:
 - `SANITY_TOKEN` or `SANITY_API_TOKEN`
 - `apiVersion: 2026-03-28`
 
-Builds read published content from the API by default, with or without a token. Set `SANITY_USE_CDN=true` to opt into cached reads. The token controls authentication, not whether the CDN is used.
+The shared Sanity client reads published content from the API by default, with or without a token. Set `SANITY_USE_CDN=true` to opt that client into cached reads. The separate project archive reader uses the CDN for unauthenticated reads and the API when a token is configured.
 
 ### Key Sanity Schemas
 
