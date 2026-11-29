@@ -1,3 +1,4 @@
+import { loadReleasedTeamBios, teamBioReleases, type TeamBioDocument } from "../data/team-biography-releases";
 import { getClearedGalleryMedia, isWithheldGalleryAsset } from "./gallery-media-clearance";
 import { reviewed2026Release } from "./reviewed-project-summaries-2026";
 import type { ArchiveOutreachCategory } from "./archive-outreach-categories";
@@ -210,17 +211,6 @@ export interface SanityBlogPost {
 	personPhoto?: { asset?: { _ref?: string }; alt?: string; altFr?: string };
 }
 
-export interface SanityTeamMember {
-	_id: string;
-	name: string;
-	role: string;
-	roleFr?: string;
-	bio?: string;
-	bioFr?: string;
-	photo?: { asset?: { _ref?: string }; alt?: string; altFr?: string };
-	sortOrder: number;
-}
-
 function localizeProject(
 	project: SanityProject,
 	locale: ContentLocale,
@@ -378,23 +368,12 @@ export async function getSiteSettings(
 	};
 }
 
-export async function getTeamMembers(locale: ContentLocale = "en") {
-	const rows = await getSanityClient().fetch(
-		`*[_type == "teamMember" && isActive == true] | order(sortOrder asc)`,
-	);
-	return (rows as SanityTeamMember[]).map((m) => ({
-		...m,
-		role: pickLocalized(m as Record<string, unknown>, "role", locale),
-		bio: pickLocalized(m as Record<string, unknown>, "bio", locale),
-		photo: isWithheldGalleryAsset(m.photo?.asset?._ref)
-			? undefined
-			: m.photo
-			? {
-					...m.photo,
-					alt: pickLocalized(m.photo as Record<string, unknown>, "alt", locale),
-				}
-			: m.photo,
-	}));
+/** Optional released bios only: returning CMS identities or photos here would bypass roster review. */
+export async function getTeamMembers() {
+	return loadReleasedTeamBios(teamBioReleases, (ids) => getSanityClient().fetch<TeamBioDocument[]>(
+		`*[_type == "teamMember" && isActive == true && _id in $ids]{_id, _rev, isActive, bio, bioFr}`,
+		{ ids },
+	));
 }
 
 export async function getGalleryImages(

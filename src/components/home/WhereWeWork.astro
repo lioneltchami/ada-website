@@ -1,0 +1,48 @@
+---
+interface Props {
+  locale: "en" | "fr";
+}
+
+const { locale } = Astro.props;
+const copy = locale === "fr"
+  ? {
+      heading: "Où nous intervenons",
+      registration: "ADA est enregistrée au Cameroun.",
+      southwest: "Région du Sud-Ouest",
+      northwest: "Région du Nord-Ouest",
+      link: "En savoir plus sur nos lieux d’intervention",
+      href: "/fr/about/#where-we-work",
+    }
+  : {
+      heading: "Where we work",
+      registration: "ADA is registered in Cameroon.",
+      southwest: "South West Region",
+      northwest: "North West Region",
+      link: "Learn more about where we work",
+      href: "/about/#where-we-work",
+    };
+---
+
+<section aria-labelledby="home-where-we-work" data-section-tone="gray" class="border-y border-gray-200 bg-gray-50 py-8 md:py-12">
+  <div class="mx-auto grid max-w-7xl items-start gap-6 px-4 sm:grid-cols-2 sm:gap-8 sm:px-6 lg:px-8">
+    <div>
+      <h2 id="home-where-we-work" class="font-heading text-2xl font-bold tracking-tight text-gray-900">{copy.heading}</h2>
+      <p class="mt-2 text-gray-700">{copy.registration}</p>
+    </div>
+    <div>
+      <dl class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <dt class="font-heading text-sm font-semibold text-gray-700">{copy.southwest}</dt>
+          <dd class="mt-1 font-heading font-bold text-primary-700">Buea, Muea</dd>
+        </div>
+        <div>
+          <dt class="font-heading text-sm font-semibold text-gray-700">{copy.northwest}</dt>
+          <dd class="mt-1 font-heading font-bold text-primary-700">Bamenda</dd>
+        </div>
+      </dl>
+      <a href={copy.href} class="mt-5 inline-block font-heading text-sm font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-800">
+        {copy.link}
+      </a>
+    </div>
+  </div>
+</section>

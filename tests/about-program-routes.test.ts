@@ -107,7 +107,8 @@ describe("About page program routes", () => {
     const profiles = readFileSync(resolve("src/data/team-profiles.ts"), "utf8");
     expect(component).toContain("getTeamRoster");
     expect(profiles).toContain("Lionel Tchami Nfada");
-    expect(component + profiles).not.toMatch(/getTeamMembers|Pastor Emmanuel|Pasteur Emmanuel/);
+    expect(component).toContain("getTeamRoster(locale, await getTeamMembers())");
+    expect(component + profiles).not.toMatch(/Pastor Emmanuel|Pasteur Emmanuel/);
   });
 
   it("rejects traversal and withdrawn slugs even if they appear in the available set", () => {

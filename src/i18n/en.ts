@@ -9,6 +9,7 @@ export default {
     resources: "Resources",
     partners: "For Funders",
     sponsor: "Sponsor",
+    volunteer: "Volunteer",
     donate: "Donate",
     donateNow: "Donate Now",
   },

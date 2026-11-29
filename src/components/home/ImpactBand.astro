@@ -1,0 +1,60 @@
+---
+import Section from "../layout/Section.astro";
+import { localePath, type Locale } from "../../i18n";
+import { historicAnnualReportForYear } from "../../lib/annual-publications";
+import { loadProjectDocumentLibrary } from "../../lib/project-archive";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const fr = locale === "fr";
+const { totalProjects } = await loadProjectDocumentLibrary();
+const foundingYear = 2021; // Documented in ADA’s first annual report.
+const foundingReport = historicAnnualReportForYear(foundingYear);
+const archiveHref = localePath("/resources/", locale) + "#year-in-review";
+---
+
+<Section background="white" padding="sm">
+  <div class="grid gap-6 border-y border-gray-200 py-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10">
+    <div class="max-w-lg">
+      <h2 class="font-heading text-2xl font-bold tracking-tight text-gray-900" id="home-outreach-evidence">
+        {fr ? "Nos actions en chiffres" : "Our work in numbers"}
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-gray-700">
+        {fr
+          ? "Les dossiers publics recensés ici comprennent des termes de référence et un rapport d’activité."
+          : "The public records counted here include both Terms of Reference and a Project Report."}
+      </p>
+    </div>
+    <dl class="grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-8" aria-labelledby="home-outreach-evidence">
+      <div>
+        <dt class="font-heading text-sm font-semibold text-gray-900">
+          {fr ? "Année de fondation" : "Founding year"}
+        </dt>
+        <dd class="mt-1 font-heading text-3xl font-bold tabular-nums text-primary-800">{foundingYear}</dd>
+        {foundingReport && <dd class="mt-1 text-sm">
+          <a class="inline-flex min-h-11 items-center text-primary-800 underline underline-offset-4 hover:text-primary-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700" href={foundingReport.href}>
+            {fr ? "Rapport annuel 2021 (PDF en anglais)" : "2021 annual report (PDF)"}
+          </a>
+        </dd>}
+      </div>
+      {totalProjects > 0 && (
+        <div>
+          <dt class="font-heading text-sm font-semibold text-gray-900">
+            {fr ? "Actions documentées" : "Documented outreaches"}
+          </dt>
+          <dd class="mt-1 font-heading text-3xl font-bold tabular-nums text-primary-800">
+            {totalProjects.toLocaleString(locale)}
+          </dd>
+          <dd class="mt-1 text-sm">
+            <a class="inline-flex min-h-11 items-center text-primary-800 underline underline-offset-4 hover:text-primary-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700" href={archiveHref}>
+              {fr ? "Voir les dossiers" : "View outreach records"}
+            </a>
+          </dd>
+        </div>
+      )}
+    </dl>
+  </div>
+</Section>
